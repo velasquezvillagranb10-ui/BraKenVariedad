@@ -52,7 +52,8 @@
         function pedirWhatsApp(nombre, precio) {
             var numero = "50255504928";
             var mensaje = encodeURIComponent("Hola BraKenVariedad, me interesa: " + nombre + " (Q" + precio + ")");
-            var url = "https://" + "https://whatsapp.com" + numero + "&text=" + mensaje;
+            var s = String.fromCharCode(47);
+            var url = "https:" + s + s + "https://whatsapp.com" + s + "send?phone=" + numero + "&text=" + mensaje;
             window.open(url, "_blank");
         }
     </script>
