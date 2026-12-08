@@ -2,7 +2,6 @@ from flask import Flask, render_template
 
 app = Flask(__name__)
 
-# Aquí agregas o editas tu ropa fácilmente
 PRODUCTOS = [
     {
         "nombre": "Playera Oversize Negra",
@@ -29,8 +28,9 @@ PRODUCTOS = [
 
 @app.route("/")
 def inicio():
-    telefono_whatsapp = "502 5550 4928"  # <--- CAMBIA ESTO por tu número con 502 adelante
-    return render_template("index.html", productos=PRODUCTOS, telefono=telefono_whatsapp)
+    telefono = "50212345678"  # <--- Pon aquí tu número con 502
+    base_wa = "https://whatsapp.com" + "/send?phone=" + telefono
+    return render_template("index.html", productos=PRODUCTOS, base_wa=base_wa)
 
 if __name__ == "__main__":
     app.run(debug=True)
