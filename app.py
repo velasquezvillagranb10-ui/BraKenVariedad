@@ -28,7 +28,7 @@ PRODUCTOS = [
 
 @app.route("/")
 def inicio():
-    telefono = "50212345678"  # <--- Pon aquí tu número con 502
+    telefono = "50255504928"  # <--- Pon aquí tu número con 502
     base_wa = "https://whatsapp.com" + "/send?phone=" + telefono
     return render_template("index.html", productos=PRODUCTOS, base_wa=base_wa)
 
