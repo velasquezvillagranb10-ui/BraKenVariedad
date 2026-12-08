@@ -17,7 +17,7 @@
         .titulo { font-size: 18px; font-weight: bold; margin: 5px 0; }
         .tallas { font-size: 14px; color: #555; margin-bottom: 10px; }
         .precio { font-size: 20px; font-weight: bold; color: #111; margin-bottom: 15px; }
-        .btn-wa { display: block; text-align: center; background: #25D366; color: #fff; text-decoration: none; padding: 12px; border-radius: 6px; font-weight: bold; }
+        .btn-wa { display: block; width: 100%; border: none; cursor: pointer; text-align: center; background: #25D366; color: #fff; padding: 12px; border-radius: 6px; font-weight: bold; font-size: 15px; }
         .btn-wa:hover { background: #1ebe5d; }
     </style>
 </head>
@@ -39,15 +39,22 @@
                 </div>
                 <div>
                     <div class="precio">Q{{ item.precio }}.00</div>
-                    <a class="btn-wa" target="_blank"
-                       href="https://whatsapp.com{{ telefono }}&text=Hola%20BraKenVariedad,%20me%20interesa:%20{{ item.nombre }}%20(Q{{ item.precio }})">
-
-                       Pedir por WhatsApp
-                    </a>
+                    <button class="btn-wa" onclick="pedirWhatsApp('{{ item.nombre }}', '{{ item.precio }}')">
+                        Pedir por WhatsApp
+                    </button>
                 </div>
             </div>
         </div>
         {% endfor %}
     </div>
+
+    <script>
+        function pedirWhatsApp(nombre, precio) {
+            var numero = "50255504928";
+            var mensaje = encodeURIComponent("Hola BraKenVariedad, me interesa: " + nombre + " (Q" + precio + ")");
+            var url = "https://" + "https://whatsapp.com" + numero + "&text=" + mensaje;
+            window.open(url, "_blank");
+        }
+    </script>
 </body>
 </html>
