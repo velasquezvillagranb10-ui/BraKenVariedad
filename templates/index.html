@@ -3,14 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Página Web</title>
+    <title>BraKenVariedad | Tienda de Ropa</title>
     <style>
-        body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background: #f4f4f9; }
-        h1 { color: #2c3e50; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f4f4f6; color: #222; }
+        header { background: #111; color: #fff; text-align: center; padding: 30px 15px; }
+        header h1 { margin: 0; letter-spacing: 1px; }
+        header p { margin: 8px 0 0; color: #ccc; }
+        .contenedor { max-width: 1100px; margin: 30px auto; padding: 0 15px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+        .tarjeta { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; flex-direction: column; }
+        .tarjeta img { width: 100%; height: 280px; object-fit: cover; }
+        .info { padding: 15px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .categoria { font-size: 12px; color: #777; text-transform: uppercase; }
+        .titulo { font-size: 18px; font-weight: bold; margin: 5px 0; }
+        .tallas { font-size: 14px; color: #555; margin-bottom: 10px; }
+        .precio { font-size: 20px; font-weight: bold; color: #111; margin-bottom: 15px; }
+        .btn-wa { display: block; text-align: center; background: #25D366; color: #fff; text-decoration: none; padding: 12px; border-radius: 6px; font-weight: bold; }
+        .btn-wa:hover { background: #1ebe5d; }
     </style>
 </head>
 <body>
-    <h1>¡Hola! Mi página con Python ya está en línea</h1>
-    <p>Creada y publicada totalmente gratis.</p>
+    <header>
+        <h1>BraKenVariedad</h1>
+        <p>Moda y estilo • Envíos a toda Guatemala</p>
+    </header>
+
+    <div class="contenedor">
+        {% for item in productos %}
+        <div class="tarjeta">
+            <img src="{{ item.imagen }}" alt="{{ item.nombre }}">
+            <div class="info">
+                <div>
+                    <span class="categoria">{{ item.categoria }}</span>
+                    <div class="titulo">{{ item.nombre }}</div>
+                    <div class="tallas">Tallas: {{ item.tallas }}</div>
+                </div>
+                <div>
+                    <div class="precio">Q{{ item.precio }}.00</div>
+                    <a class="btn-wa" target="_blank"
+                       href="https://wa.me{{ telefono }}?text=Hola%20BraKenVariedad,%20me%20interesa:%20{{ item.nombre }}%20(Q{{ item.precio }})">
+                       Pedir por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
 </body>
 </html>
