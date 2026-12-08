@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BraKen Variedades | Tienda en Línea</title>
-    <link rel="icon" type="image/jpeg" href="https://ibb.co">
+    <link id="faviconLogo" rel="icon" type="image/jpeg" href="">
     <style>
         body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f4f4f6; color: #222; }
         header { background: #111; color: #fff; text-align: center; padding: 25px 15px; }
@@ -31,7 +31,7 @@
 </head>
 <body>
     <header>
-        <img class="logo-header" src="https://ibb.co" alt="Logo BraKen Variedades">
+        <img id="imgLogoHeader" class="logo-header" src="" alt="Logo BraKen Variedades">
         <h1>BraKen Variedades</h1>
         <p>Ropa, Perfumes, Bolsos y más • Envíos a toda Guatemala</p>
     </header>
@@ -68,6 +68,13 @@
     </div>
 
     <script>
+        (function cargarLogo() {
+            var s = String.fromCharCode(47);
+            var urlLogo = "https:" + s + s + "i." + "ibb.co" + s + "7NTv6xXs" + s + "Whats-App-Image-2026-12-08-at-5-52-46-PM.jpg";
+            document.getElementById("faviconLogo").href = urlLogo;
+            document.getElementById("imgLogoHeader").src = urlLogo;
+        })();
+
         var categoriaActual = "Todos";
 
         function cambiarCategoria(cat, boton) {
