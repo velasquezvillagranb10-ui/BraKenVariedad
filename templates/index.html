@@ -6,7 +6,7 @@
     <title>BraKen Variedades | Tienda en Línea</title>
     <link id="faviconLogo" rel="icon" type="image/jpeg" href="">
     <style>
-        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f4f4f6; color: #222; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f4f4f6; color: #222; padding-bottom: 80px; }
         header { background: #111; color: #fff; text-align: center; padding: 25px 15px; }
         .logo-header { width: 85px; height: 85px; border-radius: 50%; object-fit: cover; border: 2px solid #ff6a00; margin-bottom: 10px; }
         header h1 { margin: 0; letter-spacing: 1px; }
@@ -24,9 +24,31 @@
         .categoria { font-size: 12px; color: #777; text-transform: uppercase; }
         .titulo { font-size: 18px; font-weight: bold; margin: 5px 0; }
         .detalle { font-size: 14px; color: #555; margin-bottom: 10px; }
-        .precio { font-size: 20px; font-weight: bold; color: #111; margin-bottom: 15px; }
-        .btn-wa { display: block; width: 100%; border: none; cursor: pointer; text-align: center; background: #25D366; color: #fff; padding: 12px; border-radius: 6px; font-weight: bold; font-size: 15px; }
+        .precio { font-size: 20px; font-weight: bold; color: #111; margin-bottom: 12px; }
+        .botones-tarjeta { display: flex; flex-direction: column; gap: 8px; }
+        .btn-agregar { display: block; width: 100%; border: none; cursor: pointer; text-align: center; background: #111; color: #fff; padding: 11px; border-radius: 6px; font-weight: bold; font-size: 14px; }
+        .btn-agregar:hover { background: #333; }
+        .btn-wa { display: block; width: 100%; border: none; cursor: pointer; text-align: center; background: #25D366; color: #fff; padding: 10px; border-radius: 6px; font-weight: bold; font-size: 14px; }
         .btn-wa:hover { background: #1ebe5d; }
+
+        /* Carrito flotante */
+        .btn-carrito-flotante { position: fixed; bottom: 20px; right: 20px; background: #ff6a00; color: #fff; border: none; padding: 15px 22px; border-radius: 50px; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.25); z-index: 999; display: flex; align-items: center; gap: 8px; }
+        .btn-carrito-flotante:hover { background: #e65c00; }
+        .modal-fondo { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; justify-content: center; align-items: center; padding: 15px; box-sizing: border-box; }
+        .modal-caja { background: #fff; width: 100%; max-width: 450px; border-radius: 12px; padding: 20px; max-height: 85vh; display: flex; flex-direction: column; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 15px; }
+        .modal-header h2 { margin: 0; font-size: 20px; }
+        .btn-cerrar { background: none; border: none; font-size: 24px; cursor: pointer; color: #666; }
+        .lista-carrito { overflow-y: auto; flex-grow: 1; margin-bottom: 15px; }
+        .item-carrito { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f0f0f0; gap: 10px; }
+        .item-info { flex-grow: 1; }
+        .item-nombre { font-weight: bold; font-size: 14px; }
+        .item-precio { color: #555; font-size: 13px; }
+        .controles-cant { display: flex; align-items: center; gap: 6px; }
+        .btn-cant { background: #eee; border: none; width: 26px; height: 26px; border-radius: 4px; font-weight: bold; cursor: pointer; }
+        .total-caja { font-size: 18px; font-weight: bold; text-align: right; margin-bottom: 15px; padding-top: 10px; border-top: 2px solid #eee; }
+        .btn-enviar-pedido { width: 100%; background: #25D366; color: #fff; border: none; padding: 14px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
+        .btn-enviar-pedido:hover { background: #1ebe5d; }
     </style>
 </head>
 <body>
@@ -59,13 +81,36 @@
                 </div>
                 <div>
                     <div class="precio">Q{{ item.precio }}.00</div>
-                    <button class="btn-wa" onclick="pedirWhatsApp('{{ item.nombre }}', '{{ item.precio }}')">
-                        Pedir por WhatsApp
-                    </button>
+                    <div class="botones-tarjeta">
+                        <button class="btn-agregar" onclick="agregarAlCarrito('{{ item.nombre }}', {{ item.precio }})">
+                            + Agregar al carrito
+                        </button>
+                        <button class="btn-wa" onclick="pedirDirecto('{{ item.nombre }}', {{ item.precio }})">
+                            Pedir solo este por WhatsApp
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
         {% endfor %}
+    </div>
+
+    <button class="btn-carrito-flotante" onclick="abrirCarrito()">
+        🛒 Ver carrito (<span id="contadorCarrito">0</span>)
+    </button>
+
+    <div class="modal-fondo" id="modalCarrito">
+        <div class="modal-caja">
+            <div class="modal-header">
+                <h2>Tu Pedido</h2>
+                <button class="btn-cerrar" onclick="cerrarCarrito()">&times;</button>
+            </div>
+            <div class="lista-carrito" id="contenedorItemsCarrito"></div>
+            <div class="total-caja" id="totalCarrito">Total: Q0.00</div>
+            <button class="btn-enviar-pedido" onclick="enviarPedidoWhatsApp()">
+                Enviar pedido completo por WhatsApp
+            </button>
+        </div>
     </div>
 
     <script>
@@ -113,13 +158,10 @@
             });
         }
 
-        function pedirWhatsApp(nombre, precio) {
-            var numero = "50255504928";
-            var mensaje = encodeURIComponent("Hola BraKen Variedades, me interesa: " + nombre + " (Q" + precio + ")");
-            var s = String.fromCharCode(47);
-            var url = "https:" + s + s + "api." + "whatsapp.com" + s + "send?phone=" + numero + "&text=" + mensaje;
-            window.open(url, "_blank");
-        }
-    </script>
-</body>
-</html>
+        var carrito = [];
+
+        function agregarAlCarrito(nombre, precio) {
+            var existente = carrito.find(function(p) { return p.nombre === nombre; });
+            if (existente) {
+                existente.cantidad += 1;
+            } else {
