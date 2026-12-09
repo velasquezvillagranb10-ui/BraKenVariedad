@@ -6,17 +6,16 @@
     <title>BraKen Variedades | Tienda en Línea</title>
     <link id="faviconLogo" rel="icon" type="image/jpeg" href="">
     <style>
-        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f4f4f6; color: #222; padding-bottom: 80px; }
+        body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f6; color: #222; padding-bottom: 80px; }
         header { background: #111; color: #fff; text-align: center; padding: 25px 15px; }
         .logo-header { width: 85px; height: 85px; border-radius: 50%; object-fit: cover; border: 2px solid #ff6a00; margin-bottom: 10px; }
-        header h1 { margin: 0; letter-spacing: 1px; }
+        header h1 { margin: 0; }
         header p { margin: 8px 0 0; color: #ccc; }
-        .controles { max-width: 1100px; margin: 25px auto 0; padding: 0 15px; text-align: center; }
-        .buscador { width: 100%; max-width: 450px; padding: 12px 16px; border: 1px solid #ccc; border-radius: 25px; font-size: 16px; outline: none; box-sizing: border-box; }
-        .buscador:focus { border-color: #111; }
-        .filtros { margin-top: 15px; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
-        .btn-filtro { background: #fff; border: 1px solid #ddd; padding: 8px 18px; border-radius: 20px; cursor: pointer; font-weight: bold; color: #333; }
-        .btn-filtro.activo, .btn-filtro:hover { background: #111; color: #fff; border-color: #111; }
+        .controles { max-width: 1100px; margin: 20px auto 0; padding: 0 15px; text-align: center; }
+        .buscador { width: 100%; max-width: 450px; padding: 12px 16px; border: 1px solid #ccc; border-radius: 25px; font-size: 16px; box-sizing: border-box; }
+        .filtros { margin-top: 15px; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+        .btn-filtro { background: #fff; border: 1px solid #ddd; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; }
+        .btn-filtro.activo, .btn-filtro:hover { background: #111; color: #fff; }
         .contenedor { max-width: 1100px; margin: 25px auto; padding: 0 15px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
         .tarjeta { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; flex-direction: column; }
         .tarjeta img { width: 100%; height: 280px; object-fit: cover; }
@@ -24,40 +23,24 @@
         .categoria { font-size: 12px; color: #777; text-transform: uppercase; }
         .titulo { font-size: 18px; font-weight: bold; margin: 5px 0; }
         .detalle { font-size: 14px; color: #555; margin-bottom: 10px; }
-        .precio { font-size: 20px; font-weight: bold; color: #111; margin-bottom: 12px; }
-        .botones-tarjeta { display: flex; flex-direction: column; gap: 8px; }
-        .btn-agregar { display: block; width: 100%; border: none; cursor: pointer; text-align: center; background: #111; color: #fff; padding: 11px; border-radius: 6px; font-weight: bold; font-size: 14px; }
-        .btn-agregar:hover { background: #333; }
-        .btn-wa { display: block; width: 100%; border: none; cursor: pointer; text-align: center; background: #25D366; color: #fff; padding: 10px; border-radius: 6px; font-weight: bold; font-size: 14px; }
-        .btn-wa:hover { background: #1ebe5d; }
-
-        /* Carrito flotante */
-        .btn-carrito-flotante { position: fixed; bottom: 20px; right: 20px; background: #ff6a00; color: #fff; border: none; padding: 15px 22px; border-radius: 50px; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.25); z-index: 999; display: flex; align-items: center; gap: 8px; }
-        .btn-carrito-flotante:hover { background: #e65c00; }
+        .precio { font-size: 20px; font-weight: bold; margin-bottom: 12px; }
+        .btn-agregar { width: 100%; border: none; cursor: pointer; background: #111; color: #fff; padding: 11px; border-radius: 6px; font-weight: bold; margin-bottom: 8px; }
+        .btn-wa { width: 100%; border: none; cursor: pointer; background: #25D366; color: #fff; padding: 10px; border-radius: 6px; font-weight: bold; }
+        .btn-carrito { position: fixed; bottom: 20px; right: 20px; background: #ff6a00; color: #fff; border: none; padding: 15px 22px; border-radius: 50px; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.25); z-index: 999; }
         .modal-fondo { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; justify-content: center; align-items: center; padding: 15px; box-sizing: border-box; }
-        .modal-caja { background: #fff; width: 100%; max-width: 450px; border-radius: 12px; padding: 20px; max-height: 85vh; display: flex; flex-direction: column; }
+        .modal-caja { background: #fff; width: 100%; max-width: 440px; border-radius: 12px; padding: 20px; max-height: 85vh; display: flex; flex-direction: column; }
         .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 15px; }
-        .modal-header h2 { margin: 0; font-size: 20px; }
-        .btn-cerrar { background: none; border: none; font-size: 24px; cursor: pointer; color: #666; }
         .lista-carrito { overflow-y: auto; flex-grow: 1; margin-bottom: 15px; }
         .item-carrito { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f0f0f0; gap: 10px; }
-        .item-info { flex-grow: 1; }
-        .item-nombre { font-weight: bold; font-size: 14px; }
-        .item-precio { color: #555; font-size: 13px; }
-        .controles-cant { display: flex; align-items: center; gap: 6px; }
-        .btn-cant { background: #eee; border: none; width: 26px; height: 26px; border-radius: 4px; font-weight: bold; cursor: pointer; }
+        .btn-cant { background: #eee; border: none; width: 28px; height: 28px; border-radius: 4px; font-weight: bold; cursor: pointer; }
         .total-caja { font-size: 18px; font-weight: bold; text-align: right; margin-bottom: 15px; padding-top: 10px; border-top: 2px solid #eee; }
-        .btn-enviar-pedido { width: 100%; background: #25D366; color: #fff; border: none; padding: 14px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
-        .btn-enviar-pedido:hover { background: #1ebe5d; }
     </style>
-</head>
-<body>
+</head><body>
     <header>
         <img id="imgLogoHeader" class="logo-header" src="" alt="Logo BraKen Variedades">
         <h1>BraKen Variedades</h1>
         <p>Carteras, Ropa, Perfumes, Bolsos y más • Envíos a toda Guatemala</p>
     </header>
-
     <div class="controles">
         <input type="text" id="cajaBusqueda" class="buscador" onkeyup="filtrarProductos()" placeholder="Buscar carteras, ropa, perfumes, bolsos...">
         <div class="filtros">
@@ -68,8 +51,7 @@
             <button class="btn-filtro" onclick="cambiarCategoria('Bolsos', this)">Bolsos</button>
         </div>
     </div>
-
-    <div class="contenedor" id="listaProductos">
+    <div class="contenedor">
         {% for item in productos %}
         <div class="tarjeta" data-categoria="{{ item.categoria }}">
             <img class="foto-producto" data-imgid="{{ item.img_id }}" src="" alt="{{ item.nombre }}">
@@ -81,87 +63,113 @@
                 </div>
                 <div>
                     <div class="precio">Q{{ item.precio }}.00</div>
-                    <div class="botones-tarjeta">
-                        <button class="btn-agregar" onclick="agregarAlCarrito('{{ item.nombre }}', {{ item.precio }})">
-                            + Agregar al carrito
-                        </button>
-                        <button class="btn-wa" onclick="pedirDirecto('{{ item.nombre }}', {{ item.precio }})">
-                            Pedir solo este por WhatsApp
-                        </button>
-                    </div>
+                    <button class="btn-agregar" onclick="agregarAlCarrito('{{ item.nombre }}', {{ item.precio }})">+ Agregar al carrito</button>
+                    <button class="btn-wa" onclick="pedirDirecto('{{ item.nombre }}', {{ item.precio }})">Pedir solo este por WhatsApp</button>
                 </div>
             </div>
         </div>
         {% endfor %}
     </div>
-
-    <button class="btn-carrito-flotante" onclick="abrirCarrito()">
-        🛒 Ver carrito (<span id="contadorCarrito">0</span>)
-    </button>
-
+    <button class="btn-carrito" onclick="abrirCarrito()">🛒 Ver carrito (<span id="contadorCarrito">0</span>)</button>
     <div class="modal-fondo" id="modalCarrito">
         <div class="modal-caja">
             <div class="modal-header">
-                <h2>Tu Pedido</h2>
-                <button class="btn-cerrar" onclick="cerrarCarrito()">&times;</button>
+                <h2 style="margin:0;">Tu Pedido</h2>
+                <button style="background:none;border:none;font-size:24px;cursor:pointer;" onclick="cerrarCarrito()">&times;</button>
             </div>
             <div class="lista-carrito" id="contenedorItemsCarrito"></div>
             <div class="total-caja" id="totalCarrito">Total: Q0.00</div>
-            <button class="btn-enviar-pedido" onclick="enviarPedidoWhatsApp()">
-                Enviar pedido completo por WhatsApp
-            </button>
+            <button class="btn-wa" style="padding:14px;font-size:16px;" onclick="enviarPedidoWhatsApp()">Enviar pedido completo por WhatsApp</button>
         </div>
     </div>
-
     <script>
-        (function cargarImagenes() {
-            var s = String.fromCharCode(47);
-            var base = "https:" + s + s + "i." + "ibb.co" + s;
-            var urlLogo = base + "7NTv6xXs" + s + "Whats-App-Image-2026-12-08-at-5-52-46-PM.jpg";
-            document.getElementById("faviconLogo").href = urlLogo;
-            document.getElementById("imgLogoHeader").src = urlLogo;
-
-            var fotos = document.querySelectorAll(".foto-producto");
-            fotos.forEach(function(img) {
-                var id = img.getAttribute("data-imgid");
-                if (id) {
-                    img.src = base + id;
-                }
-            });
-        })();
-
+        var s = String.fromCharCode(47);
+        var base = "https:" + s + s + "i." + "ibb.co" + s;
+        var urlLogo = base + "7NTv6xXs" + s + "Whats-App-Image-2026-12-08-at-5-52-46-PM.jpg";
+        document.getElementById("faviconLogo").href = urlLogo;
+        document.getElementById("imgLogoHeader").src = urlLogo;
+        document.querySelectorAll(".foto-producto").forEach(function(img) {
+            var id = img.getAttribute("data-imgid");
+            if (id) { img.src = base + id; }
+        });
         var categoriaActual = "Todos";
-
+        var carrito = [];
         function cambiarCategoria(cat, boton) {
             categoriaActual = cat;
-            var botones = document.querySelectorAll(".btn-filtro");
-            botones.forEach(function(b) { b.classList.remove("activo"); });
+            document.querySelectorAll(".btn-filtro").forEach(function(b) { b.classList.remove("activo"); });
             boton.classList.add("activo");
             filtrarProductos();
         }
-
         function filtrarProductos() {
             var texto = document.getElementById("cajaBusqueda").value.toLowerCase();
-            var tarjetas = document.querySelectorAll(".tarjeta");
-
-            tarjetas.forEach(function(tarjeta) {
-                var contenido = tarjeta.innerText.toLowerCase();
-                var catTarjeta = tarjeta.getAttribute("data-categoria");
-                var coincideTexto = contenido.includes(texto);
-                var coincideCat = (categoriaActual === "Todos" || catTarjeta === categoriaActual);
-
-                if (coincideTexto && coincideCat) {
-                    tarjeta.style.display = "flex";
-                } else {
-                    tarjeta.style.display = "none";
-                }
+            document.querySelectorAll(".tarjeta").forEach(function(t) {
+                var okTexto = t.innerText.toLowerCase().includes(texto);
+                var okCat = (categoriaActual === "Todos" || t.getAttribute("data-categoria") === categoriaActual);
+                t.style.display = (okTexto && okCat) ? "flex" : "none";
             });
         }
-
-        var carrito = [];
-
+        function actualizarContador() {
+            document.getElementById("contadorCarrito").innerText = carrito.reduce(function(acc, p) { return acc + p.cantidad; }, 0);
+        }
         function agregarAlCarrito(nombre, precio) {
-            var existente = carrito.find(function(p) { return p.nombre === nombre; });
-            if (existente) {
-                existente.cantidad += 1;
-            } else {
+            var item = carrito.find(function(p) { return p.nombre === nombre; });
+            if (item) { item.cantidad += 1; } else { carrito.push({ nombre: nombre, precio: precio, cantidad: 1 }); }
+            actualizarContador();
+        }
+        function cambiarCantidad(idx, delta) {
+            carrito[idx].cantidad += delta;
+            if (carrito[idx].cantidad <= 0) { carrito.splice(idx, 1); }
+            actualizarContador();
+            renderizarCarrito();
+        }
+        function abrirCarrito() { renderizarCarrito(); document.getElementById("modalCarrito").style.display = "flex"; }
+        function cerrarCarrito() { document.getElementById("modalCarrito").style.display = "none"; }
+        function renderizarCarrito() {
+            var cont = document.getElementById("contenedorItemsCarrito");
+            var totEl = document.getElementById("totalCarrito");
+            cont.innerHTML = "";
+            if (carrito.length === 0) { cont.innerText = "Tu carrito está vacío."; totEl.innerText = "Total: Q0.00"; return; }
+            var total = 0;
+            carrito.forEach(function(item, idx) {
+                var sub = item.precio * item.cantidad;
+                total += sub;
+                var fila = document.createElement("div");
+                fila.className = "item-carrito";
+                var info = document.createElement("div");
+                info.style.flexGrow = "1";
+                info.innerHTML = "<b>" + item.nombre + "</b><br><small>Q" + item.precio + ".00 c/u • Sub: Q" + sub + ".00</small>";
+                var ctrl = document.createElement("div");
+                ctrl.style.display = "flex"; ctrl.style.gap = "6px"; ctrl.style.alignItems = "center";
+                var b1 = document.createElement("button"); b1.className = "btn-cant"; b1.innerText = "-"; b1.onclick = function() { cambiarCantidad(idx, -1); };
+                var sp = document.createElement("span"); sp.innerText = item.cantidad;
+                var b2 = document.createElement("button"); b2.className = "btn-cant"; b2.innerText = "+"; b2.onclick = function() { cambiarCantidad(idx, 1); };
+                ctrl.appendChild(b1); ctrl.appendChild(sp); ctrl.appendChild(b2);
+                fila.appendChild(info); fila.appendChild(ctrl);
+                cont.appendChild(fila);
+            });
+            totEl.innerText = "Total: Q" + total + ".00";
+        }
+        function abrirWA(mensajeCodificado) {
+            var s = String.fromCharCode(47);
+            var url = "https:" + s + s + "api." + "whatsapp.com" + s + "send?phone=50255504928&text=" + mensajeCodificado;
+            window.open(url, "_blank");
+        }
+        function pedirDirecto(nombre, precio) {
+            abrirWA(encodeURIComponent("Hola BraKen Variedades, me interesa: " + nombre + " (Q" + precio + ".00)"));
+        }
+        function enviarPedidoWhatsApp() {
+            if (carrito.length === 0) { alert("Agrega al menos un producto al carrito."); return; }
+            var lineas = [encodeURIComponent("Hola BraKen Variedades, quisiera hacer este pedido:")];
+            var total = 0;
+            carrito.forEach(function(item) {
+                var sub = item.precio * item.cantidad;
+                total += sub;
+                lineas.push(encodeURIComponent("- " + item.cantidad + "x " + item.nombre + " (Q" + sub + ".00)"));
+            });
+            lineas.push(encodeURIComponent("Total a pagar: Q" + total + ".00"));
+            abrirWA(lineas.join("%0A"));
+        }
+    </script>
+</body>
+</html>
+
