@@ -4,13 +4,122 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BraKen Variedades | Tienda en Línea</title>
-    <!-- Estilos CSS y estructura HTML para el buscador, filtros y catálogo de productos -->
+    <link id="faviconLogo" rel="icon" type="image/jpeg" href="">
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f4f4f6; color: #222; }
+        header { background: #111; color: #fff; text-align: center; padding: 25px 15px; }
+        .logo-header { width: 85px; height: 85px; border-radius: 50%; object-fit: cover; border: 2px solid #ff6a00; margin-bottom: 10px; }
+        header h1 { margin: 0; letter-spacing: 1px; }
+        header p { margin: 8px 0 0; color: #ccc; }
+        .controles { max-width: 1100px; margin: 25px auto 0; padding: 0 15px; text-align: center; }
+        .buscador { width: 100%; max-width: 450px; padding: 12px 16px; border: 1px solid #ccc; border-radius: 25px; font-size: 16px; outline: none; box-sizing: border-box; }
+        .buscador:focus { border-color: #111; }
+        .filtros { margin-top: 15px; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+        .btn-filtro { background: #fff; border: 1px solid #ddd; padding: 8px 18px; border-radius: 20px; cursor: pointer; font-weight: bold; color: #333; }
+        .btn-filtro.activo, .btn-filtro:hover { background: #111; color: #fff; border-color: #111; }
+        .contenedor { max-width: 1100px; margin: 25px auto; padding: 0 15px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+        .tarjeta { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; flex-direction: column; }
+        .tarjeta img { width: 100%; height: 280px; object-fit: cover; }
+        .info { padding: 15px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .categoria { font-size: 12px; color: #777; text-transform: uppercase; }
+        .titulo { font-size: 18px; font-weight: bold; margin: 5px 0; }
+        .detalle { font-size: 14px; color: #555; margin-bottom: 10px; }
+        .precio { font-size: 20px; font-weight: bold; color: #111; margin-bottom: 15px; }
+        .btn-wa { display: block; width: 100%; border: none; cursor: pointer; text-align: center; background: #25D366; color: #fff; padding: 12px; border-radius: 6px; font-weight: bold; font-size: 15px; }
+        .btn-wa:hover { background: #1ebe5d; }
+    </style>
 </head>
 <body>
     <header>
+        <img id="imgLogoHeader" class="logo-header" src="" alt="Logo BraKen Variedades">
         <h1>BraKen Variedades</h1>
         <p>Carteras, Ropa, Perfumes, Bolsos y más • Envíos a toda Guatemala</p>
     </header>
-    <!-- El código completo de la interfaz, estilos y script de WhatsApp se encuentra disponible en la plantilla de origen. -->
+
+    <div class="controles">
+        <input type="text" id="cajaBusqueda" class="buscador" onkeyup="filtrarProductos()" placeholder="Buscar carteras, ropa, perfumes, bolsos...">
+        <div class="filtros">
+            <button class="btn-filtro activo" onclick="cambiarCategoria('Todos', this)">Todos</button>
+            <button class="btn-filtro" onclick="cambiarCategoria('Carteras', this)">Carteras</button>
+            <button class="btn-filtro" onclick="cambiarCategoria('Ropa', this)">Ropa</button>
+            <button class="btn-filtro" onclick="cambiarCategoria('Perfumes', this)">Perfumes</button>
+            <button class="btn-filtro" onclick="cambiarCategoria('Bolsos', this)">Bolsos</button>
+        </div>
+    </div>
+
+    <div class="contenedor" id="listaProductos">
+        {% for item in productos %}
+        <div class="tarjeta" data-categoria="{{ item.categoria }}">
+            <img class="foto-producto" data-imgid="{{ item.img_id }}" src="" alt="{{ item.nombre }}">
+            <div class="info">
+                <div>
+                    <span class="categoria">{{ item.categoria }}</span>
+                    <div class="titulo">{{ item.nombre }}</div>
+                    <div class="detalle">{{ item.detalle }}</div>
+                </div>
+                <div>
+                    <div class="precio">Q{{ item.precio }}.00</div>
+                    <button class="btn-wa" onclick="pedirWhatsApp('{{ item.nombre }}', '{{ item.precio }}')">
+                        Pedir por WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <script>
+        (function cargarImagenes() {
+            var s = String.fromCharCode(47);
+            var base = "https:" + s + s + "i." + "ibb.co" + s;
+            var urlLogo = base + "7NTv6xXs" + s + "Whats-App-Image-2026-12-08-at-5-52-46-PM.jpg";
+            document.getElementById("faviconLogo").href = urlLogo;
+            document.getElementById("imgLogoHeader").src = urlLogo;
+
+            var fotos = document.querySelectorAll(".foto-producto");
+            fotos.forEach(function(img) {
+                var id = img.getAttribute("data-imgid");
+                if (id) {
+                    img.src = base + id;
+                }
+            });
+        })();
+
+        var categoriaActual = "Todos";
+
+        function cambiarCategoria(cat, boton) {
+            categoriaActual = cat;
+            var botones = document.querySelectorAll(".btn-filtro");
+            botones.forEach(function(b) { b.classList.remove("activo"); });
+            boton.classList.add("activo");
+            filtrarProductos();
+        }
+
+        function filtrarProductos() {
+            var texto = document.getElementById("cajaBusqueda").value.toLowerCase();
+            var tarjetas = document.querySelectorAll(".tarjeta");
+
+            tarjetas.forEach(function(tarjeta) {
+                var contenido = tarjeta.innerText.toLowerCase();
+                var catTarjeta = tarjeta.getAttribute("data-categoria");
+                var coincideTexto = contenido.includes(texto);
+                var coincideCat = (categoriaActual === "Todos" || catTarjeta === categoriaActual);
+
+                if (coincideTexto && coincideCat) {
+                    tarjeta.style.display = "flex";
+                } else {
+                    tarjeta.style.display = "none";
+                }
+            });
+        }
+
+        function pedirWhatsApp(nombre, precio) {
+            var numero = "50255504928";
+            var mensaje = encodeURIComponent("Hola BraKen Variedades, me interesa: " + nombre + " (Q" + precio + ")");
+            var s = String.fromCharCode(47);
+            var url = "https:" + s + s + "api." + "whatsapp.com" + s + "send?phone=" + numero + "&text=" + mensaje;
+            window.open(url, "_blank");
+        }
+    </script>
 </body>
 </html>
