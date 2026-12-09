@@ -35,20 +35,23 @@
         .btn-cant { background: #eee; border: none; width: 28px; height: 28px; border-radius: 4px; font-weight: bold; cursor: pointer; }
         .total-caja { font-size: 18px; font-weight: bold; text-align: right; margin-bottom: 15px; padding-top: 10px; border-top: 2px solid #eee; }
     </style>
-</head><body>
+</head>
+<body>
     <header>
         <img id="imgLogoHeader" class="logo-header" src="" alt="Logo BraKen Variedades">
         <h1>BraKen Variedades</h1>
-        <p>Carteras, Ropa, Perfumes, Bolsos y más • Envíos a toda Guatemala</p>
+        <p>Carteras, Ropa, Perfumes, Bolsos, Jabones y Accesorios • Envíos a toda Guatemala</p>
     </header>
     <div class="controles">
-        <input type="text" id="cajaBusqueda" class="buscador" onkeyup="filtrarProductos()" placeholder="Buscar carteras, ropa, perfumes, bolsos...">
+        <input type="text" id="cajaBusqueda" class="buscador" onkeyup="filtrarProductos()" placeholder="Buscar carteras, ropa, perfumes, bolsos, jabones...">
         <div class="filtros">
             <button class="btn-filtro activo" onclick="cambiarCategoria('Todos', this)">Todos</button>
             <button class="btn-filtro" onclick="cambiarCategoria('Carteras', this)">Carteras</button>
             <button class="btn-filtro" onclick="cambiarCategoria('Ropa', this)">Ropa</button>
             <button class="btn-filtro" onclick="cambiarCategoria('Perfumes', this)">Perfumes</button>
             <button class="btn-filtro" onclick="cambiarCategoria('Bolsos', this)">Bolsos</button>
+            <button class="btn-filtro" onclick="cambiarCategoria('Jabones', this)">Jabones</button>
+            <button class="btn-filtro" onclick="cambiarCategoria('Accesorios', this)">Accesorios</button>
         </div>
     </div>
     <div class="contenedor">
@@ -62,7 +65,7 @@
                     <div class="detalle">{{ item.detalle }}</div>
                 </div>
                 <div>
-                    <div class="precio">Q{{ item.precio }}.00</div>
+                    <div class="precio">Q{{ "%.2f"|format(item.precio) }}</div>
                     <button class="btn-agregar" onclick="agregarAlCarrito('{{ item.nombre }}', {{ item.precio }})">+ Agregar al carrito</button>
                     <button class="btn-wa" onclick="pedirDirecto('{{ item.nombre }}', {{ item.precio }})">Pedir solo este por WhatsApp</button>
                 </div>
@@ -137,7 +140,7 @@
                 fila.className = "item-carrito";
                 var info = document.createElement("div");
                 info.style.flexGrow = "1";
-                info.innerHTML = "<b>" + item.nombre + "</b><br><small>Q" + item.precio + ".00 c/u • Sub: Q" + sub + ".00</small>";
+                info.innerHTML = "<b>" + item.nombre + "</b><br><small>Q" + item.precio.toFixed(2) + " c/u • Sub: Q" + sub.toFixed(2) + "</small>";
                 var ctrl = document.createElement("div");
                 ctrl.style.display = "flex"; ctrl.style.gap = "6px"; ctrl.style.alignItems = "center";
                 var b1 = document.createElement("button"); b1.className = "btn-cant"; b1.innerText = "-"; b1.onclick = function() { cambiarCantidad(idx, -1); };
@@ -147,7 +150,7 @@
                 fila.appendChild(info); fila.appendChild(ctrl);
                 cont.appendChild(fila);
             });
-            totEl.innerText = "Total: Q" + total + ".00";
+            totEl.innerText = "Total: Q" + total.toFixed(2);
         }
         function abrirWA(mensajeCodificado) {
             var s = String.fromCharCode(47);
@@ -155,7 +158,7 @@
             window.open(url, "_blank");
         }
         function pedirDirecto(nombre, precio) {
-            abrirWA(encodeURIComponent("Hola BraKen Variedades, me interesa: " + nombre + " (Q" + precio + ".00)"));
+            abrirWA(encodeURIComponent("Hola BraKen Variedades, me interesa: " + nombre + " (Q" + precio.toFixed(2) + ")"));
         }
         function enviarPedidoWhatsApp() {
             if (carrito.length === 0) { alert("Agrega al menos un producto al carrito."); return; }
@@ -164,12 +167,11 @@
             carrito.forEach(function(item) {
                 var sub = item.precio * item.cantidad;
                 total += sub;
-                lineas.push(encodeURIComponent("- " + item.cantidad + "x " + item.nombre + " (Q" + sub + ".00)"));
+                lineas.push(encodeURIComponent("- " + item.cantidad + "x " + item.nombre + " (Q" + sub.toFixed(2) + ")"));
             });
-            lineas.push(encodeURIComponent("Total a pagar: Q" + total + ".00"));
+            lineas.push(encodeURIComponent("Total a pagar: Q" + total.toFixed(2)));
             abrirWA(lineas.join("%0A"));
         }
     </script>
 </body>
 </html>
-
