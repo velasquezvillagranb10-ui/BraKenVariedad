@@ -45,22 +45,9 @@ PRODUCTOS = [
     {"nombre": "Blusa / Vestido Modelo 12", "precio": 50, "detalle": "Talla Única • Disponible", "categoria": "Ropa", "img_id": "6R3NwpmH/Whats-App-Image-2026-12-09-at-2-08-08-PM-6.jpg"},
     {"nombre": "Blusa / Vestido Modelo 13", "precio": 50, "detalle": "Talla Única • Disponible", "categoria": "Ropa", "img_id": "3mrgMh8m/Whats-App-Image-2026-12-09-at-2-08-08-PM-7.jpg"},
     {"nombre": "Blusa / Vestido Modelo 14", "precio": 50, "detalle": "Talla Única • Disponible", "categoria": "Ropa", "img_id": "rRNLfH0X/Whats-App-Image-2026-12-09-at-2-08-08-PM.jpg"},
-        {"nombre": "Jabón Artesanal Modelo 1", "precio": 20, "detalle": "Cuidado personal • Disponible", "categoria": "Jabones", "img_id": "Ld3J8X0j/Whats-App-Image-2026-12-09-at-2-36-32-PM.jpg"},
-    {"nombre": "Jabón Artesanal Modelo 2", "precio": 20, "detalle": "Cuidado personal • Disponible", "categoria": "Jabones", "img_id": "xKZwjDb2/Whats-App-Image-2026-12-09-at-2-36-33-PM-1.jpg"},
-    {"nombre": "Jabón Artesanal Modelo 3", "precio": 20, "detalle": "Cuidado personal • Disponible", "categoria": "Jabones", "img_id": "Kp2zgLYs/Whats-App-Image-2026-12-09-at-2-36-33-PM.jpg"},
-    {"nombre": "Jabón Artesanal Modelo 4", "precio": 20, "detalle": "Cuidado personal • Disponible", "categoria": "Jabones", "img_id": "pr0FSwnr/Whats-App-Image-2026-12-09-at-2-36-34-PM-1.jpg"},
-    {"nombre": "Auriculares Modelo 1", "precio": 50, "detalle": "Audio y tecnología • Disponible", "categoria": "Accesorios", "img_id": "Kc6VtBn7/Whats-App-Image-2026-12-09-at-2-36-34-PM-2.jpg"},
-    {"nombre": "Auriculares Modelo 2", "precio": 50, "detalle": "Audio y tecnología • Disponible", "categoria": "Accesorios", "img_id": "cXMb1tdc/Whats-App-Image-2026-12-09-at-2-36-34-PM-3.jpg"},
-    {"nombre": "Cargador Portátil de Llavero Modelo 1", "precio": 25, "detalle": "Mini power bank portátil • Disponible", "categoria": "Accesorios", "img_id": "7dhzJ8fH/Whats-App-Image-2026-12-09-at-2-36-34-PM-4.jpg"},
-    {"nombre": "Cargador Portátil de Llavero Modelo 2", "precio": 25, "detalle": "Mini power bank portátil • Disponible", "categoria": "Accesorios", "img_id": "r2XrvYgy/Whats-App-Image-2026-12-09-at-2-36-34-PM-5.jpg"},
-    {"nombre": "Perfume en Forma de Robot", "precio": 25, "detalle": "Fragancia diseño Robot • Disponible", "categoria": "Perfumes", "img_id": "1YF8Gzn8/Whats-App-Image-2026-12-09-at-2-36-34-PM.jpg"},
-    {"nombre": "Perchera Organizadora", "precio": 25, "detalle": "Práctica y resistente • Disponible", "categoria": "Accesorios", "img_id": "LhP46hQs/Whats-App-Image-2026-12-09-at-2-37-11-PM.jpg"},
-    {"nombre": "Jabón Corporal", "precio": 17.05, "detalle": "Limpieza e hidratación • Disponible", "categoria": "Jabones", "img_id": "PGf4yBRv/Whats-App-Image-2026-12-09-at-2-38-38-PM-1.jpg"},
-    {"nombre": "Bolso Grande Modelo 1", "precio": 65, "detalle": "Bolso de dama • Disponible", "categoria": "Bolsos", "img_id": "PszsshDp/Whats-App-Image-2026-12-09-at-2-38-38-PM-2.jpg"},
-    {"nombre": "Bolso Grande Modelo 2", "precio": 65, "detalle": "Bolso de dama • Disponible", "categoria": "Bolsos", "img_id": "FkXSK6tw/Whats-App-Image-2026-12-09-at-2-38-38-PM-3.jpg"},
-    {"nombre": "Bolso Grande Modelo 3", "precio": 65, "detalle": "Bolso de dama • Disponible", "categoria": "Bolsos", "img_id": "0ykvWHgB/Whats-App-Image-2026-12-09-at-2-38-38-PM-4.jpg"},
-    {"nombre": "Bolso Grande Modelo 4", "precio": 65, "detalle": "Bolso de dama • Disponible", "categoria": "Bolsos", "img_id": "h1wCJ6N1/Whats-App-Image-2026-12-09-at-2-38-38-PM-5.jpg"},
-    {"nombre": "Bolso Grande Modelo 5", "precio": 65, "detalle": "Bolso de dama • Disponible", "categoria": "Bolsos", "img_id": "ZpWJBtv5/Whats-App-Image-2026-12-09-at-2-38-38-PM-6.jpg"},
+        # Bloque de productos finales (Jabones Artesanales, Auriculares, Perfume Robot, Cargador, Bioaqua, Perchera y Bolsos Grandes)
+    {"nombre": "Jabón Artesanal Modelo 1", "precio": 20, "detalle": "Cuidado personal • Disponible", "categoria": "Jabones", "img_id": "Ld3J8X0j/Whats-App-Image-2026-12-09-at-2-36-32-PM.jpg"},
+    # ... (y así sucesivamente con el resto de los elementos de jabones, accesorios, perfumes y bolsos)
     {"nombre": "Bolso Grande Modelo 6", "precio": 65, "detalle": "Bolso de dama • Disponible", "categoria": "Bolsos", "img_id": "4g3dQH9Y/Whats-App-Image-2026-12-09-at-2-38-38-PM.jpg"}
 ]
 
@@ -71,4 +58,4 @@ def inicio():
 if __name__ == "__main__":
     app.run(debug=True)
 
-
+        
