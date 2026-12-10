@@ -67,6 +67,17 @@ PRODUCTOS = [
     {"nombre": "Jabón en Barra Carbón Flower Secret", "precio": 10, "detalle": "Jabón en barra", "categoria": "Jabones", "img_id": "Kp2zgLYs/Whats-App-Image-2026-12-09-at-2-36-33-PM.jpg"},
     {"nombre": "Gel de Ducha / Jabón Líquido Thao & Vy", "precio": 35, "detalle": "Gel de ducha", "categoria": "Jabones", "img_id": "LhP46hQs/Whats-App-Image-2026-12-09-at-2-37-11-PM.jpg"},
     {"nombre": "Mascarilla Facial Carbón Chovemoar", "precio": 10, "detalle": "Mascarilla facial", "categoria": "Jabones", "img_id": "xKZwjDb2/Whats-App-Image-2026-12-09-at-2-36-33-PM-1.jpg"},
+
+    # =========================
+    # BOLSOS - Q100
+    # =========================
+    {"nombre": "Bolso Modelo 1", "precio": 100, "detalle": "Bolso para dama", "categoria": "Bolsos", "img_id": "Q7xSnbTx/Whats-App-Image-2026-12-09-at-2-38-38-PM.jpg"},
+    {"nombre": "Bolso Modelo 2", "precio": 100, "detalle": "Bolso para dama", "categoria": "Bolsos", "img_id": "hF0900Jc/Whats-App-Image-2026-12-09-at-2-38-38-PM-6.jpg"},
+    {"nombre": "Bolso Modelo 3", "precio": 100, "detalle": "Bolso para dama", "categoria": "Bolsos", "img_id": "HLPVChhC/Whats-App-Image-2026-12-09-at-2-38-38-PM-5.jpg"},
+    {"nombre": "Bolso Modelo 4", "precio": 100, "detalle": "Bolso para dama", "categoria": "Bolsos", "img_id": "TBrBJwTK/Whats-App-Image-2026-12-09-at-2-38-38-PM-4.jpg"},
+    {"nombre": "Bolso Modelo 5", "precio": 100, "detalle": "Bolso para dama", "categoria": "Bolsos", "img_id": "DgHhTCzh/Whats-App-Image-2026-12-09-at-2-38-38-PM-3.jpg"},
+    {"nombre": "Bolso Modelo 6", "precio": 100, "detalle": "Bolso para dama", "categoria": "Bolsos", "img_id": "k6Sx1QWj/Whats-App-Image-2026-12-09-at-2-38-38-PM-2.jpg"},
+    {"nombre": "Bolso Modelo 7", "precio": 100, "detalle": "Bolso para dama", "categoria": "Bolsos", "img_id": "FkxvwTrh/Whats-App-Image-2026-12-09-at-2-38-38-PM-1.jpg"},
 ]
 
 @app.route("/")
