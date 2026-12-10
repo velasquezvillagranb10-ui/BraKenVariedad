@@ -78,12 +78,22 @@ PRODUCTOS = [
     {"nombre": "Bolso Modelo 5", "precio": 100, "detalle": "Bolso para dama", "categoria": "Bolsos", "img_id": "DgHhTCzh/Whats-App-Image-2026-12-09-at-2-38-38-PM-3.jpg"},
     {"nombre": "Bolso Modelo 6", "precio": 100, "detalle": "Bolso para dama", "categoria": "Bolsos", "img_id": "k6Sx1QWj/Whats-App-Image-2026-12-09-at-2-38-38-PM-2.jpg"},
     {"nombre": "Bolso Modelo 7", "precio": 100, "detalle": "Bolso para dama", "categoria": "Bolsos", "img_id": "FkxvwTrh/Whats-App-Image-2026-12-09-at-2-38-38-PM-1.jpg"},
+
+    # =========================
+    # ACCESORIOS - Q50
+    # =========================
+    {"nombre": "Audífonos de Diadema EWTTO Azules", "precio": 50, "detalle": "Audífonos de diadema", "categoria": "Accesorios", "img_id": "FLKS7SZC/Whats-App-Image-2026-12-09-at-2-36-34-PM-1.jpg"},
+    {"nombre": "Bolsos Cruzados Variados", "precio": 50, "detalle": "Accesorio de uso diario", "categoria": "Accesorios", "img_id": "0RWJQbTP/Whats-App-Image-2026-12-09-at-2-36-34-PM-5.jpg"},
+    {"nombre": "Power Bank de 2600 mAh", "precio": 50, "detalle": "Batería portátil", "categoria": "Accesorios", "img_id": "Q1zpMbS/Whats-App-Image-2026-12-09-at-2-36-34-PM-3.jpg"},
+    {"nombre": "Audífonos de Diadema Rosados P9", "precio": 50, "detalle": "Audífonos de diadema", "categoria": "Accesorios", "img_id": "7m2pn9z/Whats-App-Image-2026-12-09-at-2-36-34-PM-2.jpg"},
 ]
+
 
 @app.route("/")
 def inicio():
     print("Total de productos:", len(PRODUCTOS))
     return render_template("index.html", productos=PRODUCTOS)
+
 
 if __name__ == "__main__":
     app.run(debug=True)
