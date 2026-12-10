@@ -339,8 +339,7 @@ PRODUCTOS = [
 
 @app.route("/")
 def inicio():
+    print("TOTAL DE PRODUCTOS:", len(PRODUCTOS))
+    print("PRIMER PRODUCTO:", PRODUCTOS[0] if PRODUCTOS else "LISTA VACÍA")
+
     return render_template("index.html", productos=PRODUCTOS)
-
-
-if __name__ == "__main__":
-    app.run(debug=True)
