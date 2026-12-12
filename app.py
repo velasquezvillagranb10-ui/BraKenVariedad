@@ -1,6 +1,18 @@
-from flask import Flask, render_template
+
+from flask import Flask, render_template, Response
 
 app = Flask(__name__)
+
+# =========================
+# ROBOTS.TXT PARA GOOGLE
+# =========================
+@app.route("/robots.txt")
+def robots_txt():
+    contenido = """User-agent: *
+Allow: /
+"""
+    return Response(contenido, mimetype="text/plain")
+
 
 PRODUCTOS = [
     # =========================
