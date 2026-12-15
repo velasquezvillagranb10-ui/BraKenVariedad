@@ -1,178 +1,970 @@
-
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Verificación de Google Search Console -->
+    <!-- Verificación de Google Search Console: conservar -->
     <meta name="google-site-verification" content="-7jmYOxg1BrIDoffkIG18diwpLSaGu5xVggVtPLM418" />
 
     <title>BraKen Variedades | Tienda en Línea</title>
-
-    <meta name="description" content="Descubre BraKen Variedades. Encuentra carteras, ropa, perfumes, bolsos, jabones y accesorios a precios accesibles. Envíos a toda Guatemala.">
-
+    <meta name="description" content="Descubre BraKen Variedades. Encuentra carteras, ropa, perfumes, bolsos, jabones y accesorios a precios accesibles.">
+    <meta name="theme-color" content="#111111">
     <link id="faviconLogo" rel="icon" type="image/jpeg" href="">
 
     <style>
-        body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f6; color: #222; padding-bottom: 80px; }
-        header { background: #111; color: #fff; text-align: center; padding: 25px 15px; }
-        .logo-header { width: 85px; height: 85px; border-radius: 50%; object-fit: cover; border: 2px solid #ff6a00; margin-bottom: 10px; }
-        header h1 { margin: 0; }
-        header p { margin: 8px 0 0; color: #ccc; }
-        .controles { max-width: 1100px; margin: 20px auto 0; padding: 0 15px; text-align: center; }
-        .buscador { width: 100%; max-width: 450px; padding: 12px 16px; border: 1px solid #ccc; border-radius: 25px; font-size: 16px; box-sizing: border-box; }
-        .filtros { margin-top: 15px; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
-        .btn-filtro { background: #fff; border: 1px solid #ddd; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; }
-        .btn-filtro.activo, .btn-filtro:hover { background: #111; color: #fff; }
-        .contenedor { max-width: 1100px; margin: 25px auto; padding: 0 15px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-        .tarjeta { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; flex-direction: column; }
-        .tarjeta img { width: 100%; height: 280px; object-fit: cover; }
-        .info { padding: 15px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
-        .categoria { font-size: 12px; color: #777; text-transform: uppercase; }
-        .titulo { font-size: 18px; font-weight: bold; margin: 5px 0; }
-        .detalle { font-size: 14px; color: #555; margin-bottom: 10px; }
-        .precio { font-size: 20px; font-weight: bold; margin-bottom: 12px; }
-        .btn-agregar { width: 100%; border: none; cursor: pointer; background: #111; color: #fff; padding: 11px; border-radius: 6px; font-weight: bold; margin-bottom: 8px; }
-        .btn-wa { width: 100%; border: none; cursor: pointer; background: #25D366; color: #fff; padding: 10px; border-radius: 6px; font-weight: bold; }
-        .btn-carrito { position: fixed; bottom: 20px; right: 20px; background: #ff6a00; color: #fff; border: none; padding: 15px 22px; border-radius: 50px; font-size: 16px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.25); z-index: 999; }
-        .modal-fondo { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; justify-content: center; align-items: center; padding: 15px; box-sizing: border-box; }
-        .modal-caja { background: #fff; width: 100%; max-width: 440px; border-radius: 12px; padding: 20px; max-height: 85vh; display: flex; flex-direction: column; }
-        .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 15px; }
-        .lista-carrito { overflow-y: auto; flex-grow: 1; margin-bottom: 15px; }
-        .item-carrito { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f0f0f0; gap: 10px; }
-        .btn-cant { background: #eee; border: none; width: 28px; height: 28px; border-radius: 4px; font-weight: bold; cursor: pointer; }
-        .total-caja { font-size: 18px; font-weight: bold; text-align: right; margin-bottom: 15px; padding-top: 10px; border-top: 2px solid #eee; }
+        :root {
+            --negro: #111111;
+            --negro-suave: #1c1c1c;
+            --naranja: #ff6a00;
+            --naranja-claro: #fff0e5;
+            --texto: #242424;
+            --gris: #707070;
+            --fondo: #f6f6f6;
+            --blanco: #ffffff;
+            --radio: 18px;
+            --sombra: 0 8px 28px rgba(0,0,0,.08);
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            padding: 0 0 90px;
+            background: var(--fondo);
+            color: var(--texto);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        button, input { font: inherit; }
+        button { -webkit-tap-highlight-color: transparent; }
+
+        .barra-superior {
+            background: var(--naranja);
+            color: #171717;
+            text-align: center;
+            padding: 9px 14px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: .2px;
+        }
+
+        .cabecera {
+            background: var(--negro);
+            color: var(--blanco);
+            padding: 18px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            border-bottom: 3px solid var(--naranja);
+        }
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-width: 0;
+        }
+        .logo-header {
+            width: 62px;
+            height: 62px;
+            flex: 0 0 62px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--naranja);
+            background: #292929;
+        }
+        .marca h1 {
+            margin: 0;
+            font-size: clamp(20px, 3vw, 29px);
+            letter-spacing: -.7px;
+        }
+        .marca p {
+            margin: 5px 0 0;
+            color: #c8c8c8;
+            font-size: 12px;
+        }
+        .etiqueta-tienda {
+            border: 1px solid #555;
+            border-radius: 30px;
+            padding: 10px 15px;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .etiqueta-tienda span { color: var(--naranja); }
+
+        .hero {
+            margin: 24px auto 0;
+            width: min(1200px, 92%);
+            min-height: 260px;
+            padding: 38px clamp(22px, 5vw, 62px);
+            border-radius: 24px;
+            color: #fff;
+            background:
+                radial-gradient(circle at 85% 15%, rgba(255,106,0,.42), transparent 28%),
+                linear-gradient(115deg, #151515 0%, #25201d 58%, #47230d 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            overflow: hidden;
+            box-shadow: var(--sombra);
+        }
+        .hero-contenido { max-width: 650px; position: relative; z-index: 1; }
+        .hero-mini {
+            display: inline-block;
+            color: #ffb27d;
+            background: rgba(255,106,0,.13);
+            border: 1px solid rgba(255,160,90,.35);
+            border-radius: 30px;
+            padding: 7px 12px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .hero h2 {
+            margin: 15px 0 10px;
+            font-size: clamp(30px, 5vw, 52px);
+            line-height: 1.04;
+            letter-spacing: -1.5px;
+        }
+        .hero h2 span { color: var(--naranja); }
+        .hero p {
+            color: #dedede;
+            max-width: 520px;
+            line-height: 1.6;
+            margin: 0 0 22px;
+            font-size: 15px;
+        }
+        .btn-explorar {
+            display: inline-block;
+            color: #171717;
+            background: var(--naranja);
+            text-decoration: none;
+            font-weight: 900;
+            padding: 13px 20px;
+            border-radius: 10px;
+            transition: transform .2s, background .2s;
+        }
+        .btn-explorar:hover { transform: translateY(-2px); background: #ff812b; }
+        .hero-sello {
+            width: 155px;
+            height: 155px;
+            flex: 0 0 155px;
+            border: 2px solid rgba(255,255,255,.22);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            background: rgba(255,255,255,.06);
+            transform: rotate(8deg);
+        }
+        .hero-sello strong { display: block; font-size: 32px; color: var(--naranja); }
+        .hero-sello span { font-size: 12px; font-weight: 800; line-height: 1.4; }
+
+        .beneficios {
+            width: min(1200px, 92%);
+            margin: 18px auto 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+        .beneficio {
+            background: #fff;
+            border: 1px solid #ededed;
+            border-radius: 13px;
+            padding: 13px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .beneficio-icono {
+            width: 35px;
+            height: 35px;
+            display: grid;
+            place-items: center;
+            background: var(--naranja-claro);
+            border-radius: 10px;
+            font-size: 18px;
+            flex: 0 0 35px;
+        }
+        .beneficio small {
+            display: block;
+            color: var(--gris);
+            font-weight: 400;
+            margin-top: 3px;
+            font-size: 11px;
+        }
+
+        .zona-tienda {
+            width: min(1200px, 92%);
+            margin: 42px auto 18px;
+        }
+        .encabezado-tienda {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+        .encabezado-tienda h2 {
+            margin: 0;
+            font-size: clamp(23px, 3vw, 30px);
+            letter-spacing: -.7px;
+        }
+        .encabezado-tienda p { color: var(--gris); margin: 6px 0 0; font-size: 13px; }
+        .contador-productos {
+            color: #6d6d6d;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .controles {
+            background: #fff;
+            border: 1px solid #ededed;
+            padding: 17px;
+            border-radius: 16px;
+            box-shadow: 0 3px 14px rgba(0,0,0,.035);
+        }
+        .busqueda-wrap { position: relative; max-width: 560px; }
+        .icono-busqueda {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+            font-size: 18px;
+            pointer-events: none;
+        }
+        .buscador {
+            width: 100%;
+            padding: 14px 16px 14px 44px;
+            border: 1px solid #dedede;
+            border-radius: 11px;
+            outline: none;
+            background: #fafafa;
+            font-size: 14px;
+            transition: border .2s, box-shadow .2s;
+        }
+        .buscador:focus {
+            border-color: var(--naranja);
+            box-shadow: 0 0 0 3px rgba(255,106,0,.12);
+            background: #fff;
+        }
+        .filtros {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        .btn-filtro {
+            background: #f5f5f5;
+            color: #444;
+            border: 1px solid #e8e8e8;
+            padding: 9px 15px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 800;
+            transition: .2s;
+        }
+        .btn-filtro:hover { border-color: var(--naranja); color: #c94e00; }
+        .btn-filtro.activo {
+            background: var(--negro);
+            color: #fff;
+            border-color: var(--negro);
+            box-shadow: 0 3px 9px rgba(0,0,0,.13);
+        }
+
+        .contenedor {
+            margin: 22px 0 0;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+        }
+        .tarjeta {
+            background: #fff;
+            border: 1px solid #ededed;
+            border-radius: var(--radio);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,.045);
+            transition: transform .22s, box-shadow .22s, border-color .22s;
+        }
+        .tarjeta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(0,0,0,.11);
+            border-color: #ffd1b2;
+        }
+        .foto-wrap {
+            position: relative;
+            background: #f0efed;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+        }
+        .foto-producto {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .35s;
+        }
+        .tarjeta:hover .foto-producto { transform: scale(1.045); }
+        .etiqueta-foto {
+            position: absolute;
+            left: 11px;
+            top: 11px;
+            background: rgba(255,255,255,.94);
+            color: #333;
+            border-radius: 30px;
+            padding: 6px 10px;
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            box-shadow: 0 2px 8px rgba(0,0,0,.08);
+        }
+        .info {
+            padding: 15px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+        }
+        .categoria {
+            color: #a44a13;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+        }
+        .titulo {
+            font-size: 15px;
+            font-weight: 800;
+            line-height: 1.35;
+            margin: 6px 0;
+            overflow-wrap: anywhere;
+        }
+        .detalle {
+            color: #777;
+            font-size: 12px;
+            line-height: 1.45;
+            min-height: 17px;
+        }
+        .precio {
+            font-size: 23px;
+            font-weight: 900;
+            color: #171717;
+            margin-bottom: 12px;
+        }
+        .precio small { font-size: 11px; color: #888; font-weight: 500; }
+        .btn-agregar, .btn-wa {
+            width: 100%;
+            border: 0;
+            cursor: pointer;
+            padding: 11px 10px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 900;
+            transition: .2s;
+        }
+        .btn-agregar {
+            background: var(--negro);
+            color: #fff;
+            margin-bottom: 8px;
+        }
+        .btn-agregar:hover { background: var(--naranja); color: #171717; }
+        .btn-wa { background: #e9f9ef; color: #13843c; }
+        .btn-wa:hover { background: #25d366; color: #fff; }
+
+        .sin-resultados {
+            display: none;
+            grid-column: 1 / -1;
+            background: #fff;
+            text-align: center;
+            border-radius: 16px;
+            padding: 35px 15px;
+            color: #666;
+        }
+        .sin-resultados strong { display: block; color: #222; font-size: 18px; margin-bottom: 7px; }
+
+        .pie {
+            margin-top: 55px;
+            padding: 32px 5% 28px;
+            background: var(--negro);
+            color: #fff;
+            text-align: center;
+            border-top: 3px solid var(--naranja);
+        }
+        .pie strong { font-size: 19px; }
+        .pie p { color: #bdbdbd; font-size: 12px; line-height: 1.6; margin: 9px 0 0; }
+
+        .btn-carrito {
+            position: fixed;
+            bottom: 19px;
+            right: 20px;
+            background: var(--naranja);
+            color: #171717;
+            border: 0;
+            padding: 15px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,.25);
+            z-index: 999;
+            transition: transform .2s;
+        }
+        .btn-carrito:hover { transform: translateY(-3px); }
+        .punto-carrito {
+            display: inline-grid;
+            place-items: center;
+            background: #171717;
+            color: #fff;
+            min-width: 22px;
+            height: 22px;
+            padding: 0 5px;
+            margin-left: 4px;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        .modal-fondo {
+            display: none;
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,.68);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+        .modal-caja {
+            background: #fff;
+            width: 100%;
+            max-width: 470px;
+            border-radius: 18px;
+            padding: 20px;
+            max-height: 86vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 60px rgba(0,0,0,.3);
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 13px;
+            margin-bottom: 12px;
+        }
+        .modal-header h2 { margin: 0; font-size: 21px; }
+        .cerrar-modal {
+            background: #f1f1f1;
+            border: 0;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 23px;
+            cursor: pointer;
+        }
+        .lista-carrito { overflow-y: auto; flex-grow: 1; margin-bottom: 12px; }
+        .item-carrito {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+            gap: 10px;
+        }
+        .item-info { flex: 1; min-width: 0; }
+        .item-info strong { display: block; font-size: 13px; overflow-wrap: anywhere; }
+        .item-info small { display: block; color: #777; margin-top: 4px; font-size: 11px; }
+        .controles-cantidad { display: flex; gap: 7px; align-items: center; }
+        .btn-cant {
+            background: #eee;
+            border: 0;
+            width: 29px;
+            height: 29px;
+            border-radius: 7px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+        .total-caja {
+            font-size: 19px;
+            font-weight: 900;
+            text-align: right;
+            margin: 8px 0 15px;
+            padding-top: 14px;
+            border-top: 2px solid #eee;
+        }
+        .btn-enviar-pedido {
+            width: 100%;
+            border: 0;
+            padding: 14px;
+            background: #25d366;
+            color: #fff;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+        .nota-pedido { color: #777; font-size: 11px; line-height: 1.5; margin: 10px 0 0; }
+
+        @media (max-width: 1000px) {
+            .contenedor { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (max-width: 700px) {
+            .cabecera { padding: 14px 4%; }
+            .logo-header { width: 52px; height: 52px; flex-basis: 52px; }
+            .marca p { max-width: 220px; line-height: 1.35; }
+            .etiqueta-tienda { display: none; }
+            .hero { width: 92%; min-height: 230px; padding: 28px 23px; }
+            .hero-sello { width: 105px; height: 105px; flex-basis: 105px; }
+            .hero-sello strong { font-size: 25px; }
+            .hero-sello span { font-size: 10px; }
+            .beneficios { grid-template-columns: 1fr; gap: 8px; }
+            .beneficio { padding: 10px 12px; }
+            .zona-tienda { margin-top: 32px; }
+            .contenedor { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+            .info { padding: 12px; gap: 10px; }
+            .titulo { font-size: 13px; }
+            .detalle { font-size: 11px; }
+            .precio { font-size: 20px; margin-bottom: 10px; }
+            .btn-agregar, .btn-wa { font-size: 11px; padding: 10px 6px; }
+        }
+        @media (max-width: 420px) {
+            .marca h1 { font-size: 19px; }
+            .marca p { font-size: 10px; max-width: 190px; }
+            .hero-sello { display: none; }
+            .hero h2 { font-size: 34px; }
+            .encabezado-tienda { align-items: start; flex-direction: column; gap: 5px; }
+            .controles { padding: 13px; }
+            .btn-filtro { padding: 8px 11px; font-size: 11px; }
+            .contenedor { gap: 9px; }
+            .info { padding: 10px; }
+            .btn-carrito { right: 12px; bottom: 12px; padding: 13px 16px; }
+        }
+
+        /* ===== IDENTIDAD COMERCIAL MÁS LLAMATIVA ===== */
+        :root {
+            --naranja: #ff5a00;
+            --naranja-claro: #fff0e6;
+            --negro: #101010;
+            --fondo: #fff8f3;
+            --sombra: 0 12px 30px rgba(35, 18, 8, .12);
+        }
+        body { background: #fff8f3; }
+        .barra-superior {
+            background: linear-gradient(90deg, #ff4d00, #ff8a00, #ff4d00);
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            padding: 11px 14px;
+        }
+        .cabecera {
+            background: #101010;
+            border-bottom: 5px solid #ff5a00;
+            box-shadow: 0 5px 20px rgba(0,0,0,.18);
+        }
+        .logo-header {
+            width: 72px; height: 72px; flex-basis: 72px;
+            border: 3px solid #ff5a00;
+            box-shadow: 0 0 0 5px rgba(255,90,0,.15);
+        }
+        .marca h1 { font-size: clamp(23px, 3.5vw, 34px); }
+        .marca h1::after {
+            content: " VARIEDADES";
+            color: #ff6a00;
+        }
+        .marca p { color: #ffd1b5; font-weight: 600; }
+        .etiqueta-tienda {
+            background: #ff5a00; color: #151515; border: 0;
+            font-weight: 900; box-shadow: 0 5px 15px rgba(255,90,0,.25);
+        }
+        .etiqueta-tienda span { color: #fff; }
+        .hero {
+            position: relative;
+            min-height: 330px;
+            border: 0;
+            border-radius: 25px;
+            background:
+                radial-gradient(circle at 90% 20%, rgba(255,185,0,.5), transparent 22%),
+                radial-gradient(circle at 70% 100%, rgba(255,75,0,.5), transparent 35%),
+                linear-gradient(115deg, #111 0%, #21150f 48%, #8f2e00 100%);
+            box-shadow: 0 18px 38px rgba(95,38,0,.22);
+        }
+        .hero::after {
+            content: "OFERTAS";
+            position: absolute;
+            right: 7%;
+            bottom: -23px;
+            color: rgba(255,255,255,.055);
+            font-size: clamp(65px, 13vw, 150px);
+            line-height: 1;
+            font-weight: 1000;
+            letter-spacing: -7px;
+            pointer-events: none;
+        }
+        .hero-mini {
+            color: #1b120c;
+            background: #ffb000;
+            border: 0;
+            font-weight: 1000;
+            box-shadow: 0 5px 15px rgba(255,176,0,.25);
+        }
+        .hero h2 {
+            font-size: clamp(38px, 6vw, 66px);
+            text-transform: uppercase;
+            font-weight: 1000;
+            letter-spacing: -2px;
+        }
+        .hero h2 span {
+            color: #ff7a00;
+            text-shadow: 0 3px 20px rgba(255,90,0,.28);
+        }
+        .hero p { font-size: 16px; color: #fff0e7; }
+        .btn-explorar {
+            background: linear-gradient(135deg, #ffb000, #ff5a00);
+            color: #17100b;
+            border-radius: 50px;
+            padding: 15px 24px;
+            box-shadow: 0 8px 22px rgba(255,90,0,.3);
+            font-size: 13px;
+        }
+        .btn-explorar:hover { background: #ffc247; }
+        .hero-sello {
+            width: 175px; height: 175px; flex-basis: 175px;
+            background: linear-gradient(145deg, #ffb000, #ff5a00);
+            border: 7px solid rgba(255,255,255,.2);
+            box-shadow: 0 12px 30px rgba(0,0,0,.22);
+            color: #17100b;
+            transform: rotate(9deg);
+        }
+        .hero-sello strong { color: #17100b; font-size: 48px; }
+        .hero-sello span { color: #17100b; font-weight: 1000; }
+        .beneficio {
+            border: 1px solid #ffe0cc;
+            box-shadow: 0 6px 18px rgba(95,38,0,.055);
+        }
+        .beneficio-icono {
+            background: linear-gradient(145deg, #ffb000, #ff6a00);
+            color: #17100b;
+        }
+        .encabezado-tienda h2 {
+            font-size: clamp(25px, 3.5vw, 34px);
+            text-transform: uppercase;
+            font-weight: 1000;
+        }
+        .encabezado-tienda h2::first-letter { color: #ff5a00; }
+        .controles {
+            border: 2px solid #ffe0cc;
+            box-shadow: 0 8px 22px rgba(95,38,0,.07);
+        }
+        .buscador { background: #fffaf6; border: 2px solid #f0dfd4; }
+        .buscador:focus { border-color: #ff5a00; }
+        .btn-filtro {
+            background: #fff4ec;
+            border: 1px solid #ffd7bf;
+            color: #632900;
+            font-weight: 900;
+        }
+        .btn-filtro.activo {
+            background: linear-gradient(135deg, #ff8a00, #ff4d00);
+            color: #fff;
+            border-color: #ff5a00;
+            box-shadow: 0 5px 13px rgba(255,90,0,.24);
+        }
+        .tarjeta {
+            border: 1px solid #f1dfd4;
+            border-radius: 20px;
+            box-shadow: 0 7px 19px rgba(70,32,10,.08);
+        }
+        .tarjeta:hover {
+            border-color: #ff8a4c;
+            box-shadow: 0 16px 32px rgba(255,90,0,.17);
+            transform: translateY(-7px);
+        }
+        .foto-wrap { background: #fff0e6; }
+        .etiqueta-foto {
+            background: #ff5a00;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,.16);
+        }
+        .categoria { color: #e24e00; }
+        .titulo { font-size: 16px; }
+        .precio { color: #f04f00; font-size: 27px; }
+        .precio small { color: #9a7662; }
+        .btn-agregar {
+            background: linear-gradient(135deg, #ff8a00, #ff5100);
+            color: #fff;
+            border-radius: 30px;
+            padding: 13px 10px;
+            box-shadow: 0 5px 13px rgba(255,90,0,.2);
+        }
+        .btn-agregar:hover { background: #171717; color: #fff; }
+        .btn-wa {
+            border: 1px solid #b8edca;
+            border-radius: 30px;
+            background: #eafff0;
+        }
+        .btn-carrito {
+            background: linear-gradient(135deg, #ffb000, #ff5a00);
+            color: #17100b;
+            border: 2px solid #fff;
+            box-shadow: 0 7px 24px rgba(255,90,0,.38);
+            font-size: 15px;
+        }
+        .pie {
+            background:
+                radial-gradient(circle at 50% 0%, rgba(255,90,0,.25), transparent 45%),
+                #101010;
+            border-top: 5px solid #ff5a00;
+        }
+        @media (max-width: 700px) {
+            .logo-header { width: 58px; height: 58px; flex-basis: 58px; }
+            .hero { min-height: 285px; }
+            .hero h2 { font-size: clamp(37px, 9vw, 48px); }
+            .hero-sello { width: 115px; height: 115px; flex-basis: 115px; }
+            .hero-sello strong { font-size: 30px; }
+        }
+        @media (max-width: 420px) {
+            .hero { padding: 26px 19px; }
+            .hero h2 { font-size: 36px; }
+            .precio { font-size: 23px; }
+        }
+
     </style>
 </head>
 
 <body>
-    <header>
-        <img id="imgLogoHeader" class="logo-header" src="" alt="Logo BraKen Variedades">
-        <h1>BraKen Variedades</h1>
-        <p>Carteras, Ropa, Perfumes, Bolsos, Jabones y Accesorios • Envíos a toda Guatemala</p>
+    <div class="barra-superior">🔥 VARIEDAD, ESTILO Y BUENOS PRECIOS · ¡COMPRA EN BRAKEN VARIEDADES!</div>
+
+    <header class="cabecera">
+        <div class="marca">
+            <img id="imgLogoHeader" class="logo-header" src="" alt="Logo BraKen Variedades">
+            <div>
+                <h1>BraKen Variedades</h1>
+                <p>Todo lo que buscas, en un solo lugar.</p>
+            </div>
+        </div>
+        <div class="etiqueta-tienda"><span>●</span> TIENDA EN LÍNEA</div>
     </header>
 
-    <div class="controles">
-        <input type="text" id="cajaBusqueda" class="buscador" onkeyup="filtrarProductos()" placeholder="Buscar carteras, ropa, perfumes, bolsos, jabones...">
+    <main>
+        <section class="hero">
+            <div class="hero-contenido">
+                <span class="hero-mini">Bienvenido a nuestra tienda</span>
+                <h2>¡Dale estilo<br><span>a tu día!</span></h2>
+                <p>¡Tu próxima compra favorita está aquí! Descubre carteras, ropa, bolsos, perfumes y accesorios con precios que te encantarán.</p>
+                <a class="btn-explorar" href="#catalogo">VER PRODUCTOS&nbsp; →</a>
+            </div>
+            <div class="hero-sello" aria-label="Variedad y buenos precios">
+                <div><strong>Q</strong><span>VARIEDAD<br>Y BUENOS<br>PRECIOS</span></div>
+            </div>
+        </section>
 
-        <div class="filtros">
-            <button class="btn-filtro activo" onclick="cambiarCategoria('Todos', this)">Todos</button>
-            <button class="btn-filtro" onclick="cambiarCategoria('Carteras', this)">Carteras</button>
-            <button class="btn-filtro" onclick="cambiarCategoria('Ropa', this)">Ropa</button>
-            <button class="btn-filtro" onclick="cambiarCategoria('Perfumes', this)">Perfumes</button>
-            <button class="btn-filtro" onclick="cambiarCategoria('Bolsos', this)">Bolsos</button>
-            <button class="btn-filtro" onclick="cambiarCategoria('Jabones', this)">Jabones</button>
-            <button class="btn-filtro" onclick="cambiarCategoria('Accesorios', this)">Accesorios</button>
-        </div>
-    </div>
+        <section class="beneficios" aria-label="Información de la tienda">
+            <div class="beneficio">
+                <span class="beneficio-icono">🛍️</span>
+                <div>Variedad para elegir<small>Encuentra diferentes categorías.</small></div>
+            </div>
+            <div class="beneficio">
+                <span class="beneficio-icono">💬</span>
+                <div>Pedidos por WhatsApp<small>Consulta y realiza tu pedido fácilmente.</small></div>
+            </div>
+            <div class="beneficio">
+                <span class="beneficio-icono">📍</span>
+                <div>Atención cercana<small>Consulta las opciones de entrega.</small></div>
+            </div>
+        </section>
 
-    <div class="contenedor">
-        {% for item in productos %}
-        <div class="tarjeta" data-categoria="{{ item.categoria }}">
-            <img class="foto-producto" data-imgid="{{ item.img_id }}" src="" alt="{{ item.nombre }}">
-
-            <div class="info">
+        <section class="zona-tienda" id="catalogo">
+            <div class="encabezado-tienda">
                 <div>
-                    <span class="categoria">{{ item.categoria }}</span>
-                    <div class="titulo">{{ item.nombre }}</div>
-                    <div class="detalle">{{ item.detalle }}</div>
+                    <h2>Explora nuestros productos</h2>
+                    <p>Elige tus favoritos y agrégalos a tu carrito.</p>
+                </div>
+                <div class="contador-productos" id="contadorProductos"></div>
+            </div>
+
+            <div class="controles">
+                <div class="busqueda-wrap">
+                    <span class="icono-busqueda">⌕</span>
+                    <input type="text" id="cajaBusqueda" class="buscador"
+                           placeholder="¿Qué estás buscando?" autocomplete="off">
                 </div>
 
-                <div>
-                    <div class="precio">Q{{ "%.2f"|format(item.precio) }}</div>
-                    <button class="btn-agregar" onclick="agregarAlCarrito('{{ item.nombre }}', {{ item.precio }})">+ Agregar al carrito</button>
-                    <button class="btn-wa" onclick="pedirDirecto('{{ item.nombre }}', {{ item.precio }})">Pedir solo este por WhatsApp</button>
+                <div class="filtros">
+                    <button class="btn-filtro activo" data-categoria="Todos" type="button">Todos</button>
+                    <button class="btn-filtro" data-categoria="Carteras" type="button">Carteras</button>
+                    <button class="btn-filtro" data-categoria="Ropa" type="button">Ropa</button>
+                    <button class="btn-filtro" data-categoria="Perfumes" type="button">Perfumes</button>
+                    <button class="btn-filtro" data-categoria="Bolsos" type="button">Bolsos</button>
+                    <button class="btn-filtro" data-categoria="Jabones" type="button">Jabones</button>
+                    <button class="btn-filtro" data-categoria="Accesorios" type="button">Accesorios</button>
                 </div>
             </div>
-        </div>
-        {% endfor %}
-    </div>
 
-    <button class="btn-carrito" onclick="abrirCarrito()">🛒 Ver carrito (<span id="contadorCarrito">0</span>)</button>
+            <div class="contenedor" id="contenedorProductos">
+                {% for item in productos %}
+                <article class="tarjeta" data-categoria="{{ item.categoria }}">
+                    <div class="foto-wrap">
+                        <img class="foto-producto"
+                             data-imgid="{{ item.img_id }}"
+                             src=""
+                             alt="{{ item.nombre }}"
+                             loading="lazy">
+                        <span class="etiqueta-foto">{{ item.categoria }}</span>
+                    </div>
+                    <div class="info">
+                        <div>
+                            <span class="categoria">{{ item.categoria }}</span>
+                            <div class="titulo">{{ item.nombre }}</div>
+                            <div class="detalle">{{ item.detalle }}</div>
+                        </div>
+                        <div>
+                            <div class="precio">Q{{ "%.2f"|format(item.precio) }} <small>GTQ</small></div>
+                            <button class="btn-agregar" type="button"
+                                    data-accion="agregar"
+                                    data-nombre="{{ item.nombre|e }}"
+                                    data-precio="{{ item.precio }}">＋ Agregar al carrito</button>
+                            <button class="btn-wa" type="button"
+                                    data-accion="directo"
+                                    data-nombre="{{ item.nombre|e }}"
+                                    data-precio="{{ item.precio }}">Pedir por WhatsApp</button>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
 
-    <div class="modal-fondo" id="modalCarrito">
+                <div class="sin-resultados" id="sinResultados">
+                    <strong>No encontramos productos</strong>
+                    Prueba con otra palabra o selecciona una categoría diferente.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <strong>BraKen Variedades</strong>
+        <p>Carteras · Ropa · Perfumes · Bolsos · Jabones · Accesorios</p>
+        <p>Gracias por visitar nuestra tienda. Para consultar disponibilidad y entrega, contáctanos por WhatsApp.</p>
+    </footer>
+
+    <button class="btn-carrito" type="button" onclick="abrirCarrito()">
+        🛒 Mi carrito <span class="punto-carrito" id="contadorCarrito">0</span>
+    </button>
+
+    <div class="modal-fondo" id="modalCarrito" role="dialog" aria-modal="true" aria-labelledby="tituloCarrito">
         <div class="modal-caja">
             <div class="modal-header">
-                <h2 style="margin:0;">Tu Pedido</h2>
-                <button style="background:none;border:none;font-size:24px;cursor:pointer;" onclick="cerrarCarrito()">&times;</button>
+                <h2 id="tituloCarrito">Tu pedido</h2>
+                <button class="cerrar-modal" type="button" onclick="cerrarCarrito()" aria-label="Cerrar">&times;</button>
             </div>
-
             <div class="lista-carrito" id="contenedorItemsCarrito"></div>
             <div class="total-caja" id="totalCarrito">Total: Q0.00</div>
-            <button class="btn-wa" style="padding:14px;font-size:16px;" onclick="enviarPedidoWhatsApp()">Enviar pedido completo por WhatsApp</button>
+            <button class="btn-enviar-pedido" type="button" onclick="enviarPedidoWhatsApp()">Enviar pedido por WhatsApp</button>
+            <p class="nota-pedido">El pedido se enviará para confirmar disponibilidad, forma de pago y opciones de entrega.</p>
         </div>
     </div>
 
     <script>
-        var s = String.fromCharCode(47);
-        var base = "https:" + s + s + "i." + "ibb.co" + s;
-
-        var urlLogo = base + "7NTv6xXs" + s + "Whats-App-Image-2026-12-08-at-5-52-46-PM.jpg";
+        // Dirección de imágenes de ImgBB y logotipo: se conserva la configuración existente.
+        var separador = String.fromCharCode(47);
+        var base = "https:" + separador + separador + "i." + "ibb.co" + separador;
+        var urlLogo = base + "7NTv6xXs" + separador + "Whats-App-Image-2026-12-08-at-5-52-46-PM.jpg";
 
         document.getElementById("faviconLogo").href = urlLogo;
         document.getElementById("imgLogoHeader").src = urlLogo;
 
         document.querySelectorAll(".foto-producto").forEach(function(img) {
             var id = img.getAttribute("data-imgid");
-            if (id) {
-                img.src = base + id;
-            }
+            if (id) img.src = base + id;
         });
 
         var categoriaActual = "Todos";
         var carrito = [];
 
-        function cambiarCategoria(cat, boton) {
-            categoriaActual = cat;
-
-            document.querySelectorAll(".btn-filtro").forEach(function(b) {
-                b.classList.remove("activo");
+        document.querySelectorAll(".btn-filtro").forEach(function(boton) {
+            boton.addEventListener("click", function() {
+                categoriaActual = boton.getAttribute("data-categoria");
+                document.querySelectorAll(".btn-filtro").forEach(function(b) {
+                    b.classList.remove("activo");
+                });
+                boton.classList.add("activo");
+                filtrarProductos();
             });
+        });
 
-            boton.classList.add("activo");
-            filtrarProductos();
-        }
+        document.getElementById("cajaBusqueda").addEventListener("input", filtrarProductos);
 
         function filtrarProductos() {
-            var texto = document.getElementById("cajaBusqueda").value.toLowerCase();
+            var texto = document.getElementById("cajaBusqueda").value.toLowerCase().trim();
+            var tarjetas = document.querySelectorAll(".tarjeta");
+            var visibles = 0;
 
-            document.querySelectorAll(".tarjeta").forEach(function(t) {
-                var okTexto = t.innerText.toLowerCase().includes(texto);
-                var okCat = (categoriaActual === "Todos" || t.getAttribute("data-categoria") === categoriaActual);
+            tarjetas.forEach(function(tarjeta) {
+                var coincideTexto = tarjeta.innerText.toLowerCase().includes(texto);
+                var coincideCategoria = categoriaActual === "Todos" ||
+                    tarjeta.getAttribute("data-categoria") === categoriaActual;
+                var mostrar = coincideTexto && coincideCategoria;
 
-                t.style.display = (okTexto && okCat) ? "flex" : "none";
+                tarjeta.style.display = mostrar ? "flex" : "none";
+                if (mostrar) visibles++;
             });
+
+            document.getElementById("sinResultados").style.display = visibles === 0 ? "block" : "none";
+            document.getElementById("contadorProductos").innerText =
+                visibles + (visibles === 1 ? " producto" : " productos");
         }
 
+        document.getElementById("contenedorProductos").addEventListener("click", function(evento) {
+            var boton = evento.target.closest("button[data-accion]");
+            if (!boton) return;
+
+            var nombre = boton.getAttribute("data-nombre");
+            var precio = Number(boton.getAttribute("data-precio"));
+
+            if (boton.getAttribute("data-accion") === "agregar") {
+                agregarAlCarrito(nombre, precio);
+                var textoOriginal = boton.innerText;
+                boton.innerText = "✓ Agregado";
+                setTimeout(function() { boton.innerText = textoOriginal; }, 900);
+            } else {
+                pedirDirecto(nombre, precio);
+            }
+        });
+
         function actualizarContador() {
-            document.getElementById("contadorCarrito").innerText =
-                carrito.reduce(function(acc, p) {
-                    return acc + p.cantidad;
-                }, 0);
+            var cantidad = carrito.reduce(function(total, producto) {
+                return total + producto.cantidad;
+            }, 0);
+            document.getElementById("contadorCarrito").innerText = cantidad;
         }
 
         function agregarAlCarrito(nombre, precio) {
-            var item = carrito.find(function(p) {
-                return p.nombre === nombre;
+            var item = carrito.find(function(producto) {
+                return producto.nombre === nombre;
             });
 
-            if (item) {
-                item.cantidad += 1;
-            } else {
-                carrito.push({ nombre: nombre, precio: precio, cantidad: 1 });
-            }
+            if (item) item.cantidad += 1;
+            else carrito.push({ nombre: nombre, precio: precio, cantidad: 1 });
 
             actualizarContador();
         }
 
-        function cambiarCantidad(idx, delta) {
-            carrito[idx].cantidad += delta;
-
-            if (carrito[idx].cantidad <= 0) {
-                carrito.splice(idx, 1);
-            }
-
+        function cambiarCantidad(indice, cambio) {
+            carrito[indice].cantidad += cambio;
+            if (carrito[indice].cantidad <= 0) carrito.splice(indice, 1);
             actualizarContador();
             renderizarCarrito();
         }
@@ -186,73 +978,87 @@
             document.getElementById("modalCarrito").style.display = "none";
         }
 
-        function renderizarCarrito() {
-            var cont = document.getElementById("contenedorItemsCarrito");
-            var totEl = document.getElementById("totalCarrito");
+        document.getElementById("modalCarrito").addEventListener("click", function(evento) {
+            if (evento.target.id === "modalCarrito") cerrarCarrito();
+        });
 
-            cont.innerHTML = "";
+        document.addEventListener("keydown", function(evento) {
+            if (evento.key === "Escape") cerrarCarrito();
+        });
+
+        function renderizarCarrito() {
+            var contenedor = document.getElementById("contenedorItemsCarrito");
+            var totalElemento = document.getElementById("totalCarrito");
+            contenedor.innerHTML = "";
 
             if (carrito.length === 0) {
-                cont.innerText = "Tu carrito está vacío.";
-                totEl.innerText = "Total: Q0.00";
+                contenedor.textContent = "Tu carrito está vacío. Agrega algún producto para comenzar.";
+                totalElemento.innerText = "Total: Q0.00";
                 return;
             }
 
             var total = 0;
 
-            carrito.forEach(function(item, idx) {
-                var sub = item.precio * item.cantidad;
-                total += sub;
+            carrito.forEach(function(item, indice) {
+                var subtotal = item.precio * item.cantidad;
+                total += subtotal;
 
                 var fila = document.createElement("div");
                 fila.className = "item-carrito";
 
                 var info = document.createElement("div");
-                info.style.flexGrow = "1";
-                info.innerHTML = "<b>" + item.nombre + "</b><br><small>Q" + item.precio.toFixed(2) + " c/u • Sub: Q" + sub.toFixed(2) + "</small>";
+                info.className = "item-info";
 
-                var ctrl = document.createElement("div");
-                ctrl.style.display = "flex";
-                ctrl.style.gap = "6px";
-                ctrl.style.alignItems = "center";
+                var nombre = document.createElement("strong");
+                nombre.textContent = item.nombre;
 
-                var b1 = document.createElement("button");
-                b1.className = "btn-cant";
-                b1.innerText = "-";
-                b1.onclick = function() {
-                    cambiarCantidad(idx, -1);
-                };
+                var detalle = document.createElement("small");
+                detalle.textContent = "Q" + item.precio.toFixed(2) + " c/u · Subtotal: Q" + subtotal.toFixed(2);
 
-                var sp = document.createElement("span");
-                sp.innerText = item.cantidad;
+                info.appendChild(nombre);
+                info.appendChild(detalle);
 
-                var b2 = document.createElement("button");
-                b2.className = "btn-cant";
-                b2.innerText = "+";
-                b2.onclick = function() {
-                    cambiarCantidad(idx, 1);
-                };
+                var controles = document.createElement("div");
+                controles.className = "controles-cantidad";
 
-                ctrl.appendChild(b1);
-                ctrl.appendChild(sp);
-                ctrl.appendChild(b2);
+                var menos = document.createElement("button");
+                menos.className = "btn-cant";
+                menos.type = "button";
+                menos.textContent = "−";
+                menos.setAttribute("aria-label", "Quitar una unidad");
+                menos.onclick = function() { cambiarCantidad(indice, -1); };
 
+                var cantidad = document.createElement("span");
+                cantidad.textContent = item.cantidad;
+
+                var mas = document.createElement("button");
+                mas.className = "btn-cant";
+                mas.type = "button";
+                mas.textContent = "+";
+                mas.setAttribute("aria-label", "Agregar una unidad");
+                mas.onclick = function() { cambiarCantidad(indice, 1); };
+
+                controles.appendChild(menos);
+                controles.appendChild(cantidad);
+                controles.appendChild(mas);
                 fila.appendChild(info);
-                fila.appendChild(ctrl);
-                cont.appendChild(fila);
+                fila.appendChild(controles);
+                contenedor.appendChild(fila);
             });
 
-            totEl.innerText = "Total: Q" + total.toFixed(2);
+            totalElemento.innerText = "Total: Q" + total.toFixed(2);
         }
 
         function abrirWA(mensajeCodificado) {
-            var s = String.fromCharCode(47);
-            var url = "https:" + s + s + "api." + "whatsapp.com" + s + "send?phone=50255504928&text=" + mensajeCodificado;
-            window.open(url, "_blank");
+            var url = "https:" + separador + separador + "api." + "whatsapp.com" +
+                separador + "send?phone=50255504928&text=" + mensajeCodificado;
+            window.open(url, "_blank", "noopener");
         }
 
         function pedirDirecto(nombre, precio) {
-            abrirWA(encodeURIComponent("Hola BraKen Variedades, me interesa: " + nombre + " (Q" + precio.toFixed(2) + ")"));
+            var mensaje = "Hola BraKen Variedades, me interesa: " + nombre +
+                " (Q" + precio.toFixed(2) + "). ¿Está disponible?";
+            abrirWA(encodeURIComponent(mensaje));
         }
 
         function enviarPedidoWhatsApp() {
@@ -261,19 +1067,23 @@
                 return;
             }
 
-            var lineas = [encodeURIComponent("Hola BraKen Variedades, quisiera hacer este pedido:")];
+            var lineas = ["Hola BraKen Variedades, quisiera consultar este pedido:"];
             var total = 0;
 
             carrito.forEach(function(item) {
-                var sub = item.precio * item.cantidad;
-                total += sub;
-
-                lineas.push(encodeURIComponent("- " + item.cantidad + "x " + item.nombre + " (Q" + sub.toFixed(2) + ")"));
+                var subtotal = item.precio * item.cantidad;
+                total += subtotal;
+                lineas.push("- " + item.cantidad + " x " + item.nombre +
+                    " (Q" + subtotal.toFixed(2) + ")");
             });
 
-            lineas.push(encodeURIComponent("Total a pagar: Q" + total.toFixed(2)));
-            abrirWA(lineas.join("%0A"));
+            lineas.push("Total de productos: Q" + total.toFixed(2));
+            lineas.push("Quisiera confirmar disponibilidad y opciones de entrega y pago.");
+            abrirWA(encodeURIComponent(lineas.join("\n")));
         }
+
+        filtrarProductos();
+        actualizarContador();
     </script>
 </body>
 </html>
