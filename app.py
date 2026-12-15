@@ -10,11 +10,35 @@ app = Flask(__name__)
 def robots_txt():
     contenido = """User-agent: *
 Allow: /
+
+Sitemap: https://brakenvariedad.onrender.com/sitemap.xml
 """
     return Response(contenido, mimetype="text/plain")
 
 
+# =========================
+# SITEMAP.XML PARA GOOGLE
+# =========================
+@app.route("/sitemap.xml")
+def sitemap():
+    contenido = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>https://brakenvariedad.onrender.com/</loc>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+    </url>
+</urlset>
+"""
+    return Response(contenido, mimetype="application/xml")
+
+
+# =========================
+# CATÁLOGO DE PRODUCTOS
+# =========================
+
 PRODUCTOS = [
+
     # =========================
     # CARTERAS - Q25
     # =========================
@@ -101,11 +125,17 @@ PRODUCTOS = [
 ]
 
 
+# =========================
+# PÁGINA PRINCIPAL
+# =========================
 @app.route("/")
 def inicio():
     print("Total de productos:", len(PRODUCTOS))
     return render_template("index.html", productos=PRODUCTOS)
 
 
+# =========================
+# INICIAR APLICACIÓN
+# =========================
 if __name__ == "__main__":
     app.run(debug=True)
